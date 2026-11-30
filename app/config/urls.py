@@ -8,6 +8,7 @@ from app.controlador import panelMovilController as panel
 
 urlpatterns = [
     path("", inicio.inicio_vista, name="inicio"),
+    path("talleres/", inicio.talleres, name="talleres"),
     path("login/", c.login_vista, name="login"),
     path("terminos/", c.terminos_vista, name="terminos"),
     path("registro/", c.registro_vista, name="registro"),

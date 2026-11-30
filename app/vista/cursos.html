@@ -225,6 +225,7 @@
                         <a class="nav-link" href="{% url 'gestionar_cursos' %}">Gestionar cursos</a>
                     {% endif %}
                     <a class="nav-link" href="{% url 'recursos' %}">Recursos</a>
+                    <a class="nav-link" href="{% url 'talleres' %}">Talleres</a>
                 </div>
                 {% if request.user.is_authenticated %}
                     <form method="post" action="{% url 'salir' %}" class="m-0">

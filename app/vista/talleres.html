@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Talleres prácticos - Capacitaciones+</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar-custom { background-color: #1a2332; }
+        .text-primary-custom { color: #1a2332; font-weight: 800; }
+        .btn-yellow { background-color: #ffc107; color: #1a2332; font-weight: 700; border-radius: 8px; }
+        .btn-yellow:hover { background-color: #ffca2c; color: #1a2332; }
+
+        /* Tarjetas de talleres */
+        .card-taller { border: none; border-radius: 14px; box-shadow: 0 4px 6px rgba(0,0,0,0.03); transition: transform 0.2s; background: #ffffff; overflow: hidden; }
+        .card-taller:hover { transform: translateY(-4px); box-shadow: 0 8px 15px rgba(0,0,0,0.06); }
+        .card-img-top-placeholder { background-color: #eef2f7; height: 140px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #e2e8f0; }
+
+        .badge-tipo { font-size: 11px; padding: 5px 12px; border-radius: 20px; font-weight: 700; background-color: #1a2332; color: #fff; }
+        .badge-fecha { font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 700; background-color: #ffc107; color: #1a2332; }
+    </style>
+</head>
+<body>
+
+    <!-- Menú Superior -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom px-4 py-3">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-dark px-3 py-1 rounded" style="background-color: #ffc107;" href="{% url 'inicio' %}">Capacitaciones +</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuTalleres" aria-controls="menuTalleres" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse justify-content-end" id="menuTalleres">
+                <ul class="navbar-nav align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'inicio' %}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'cursos' %}">Cursos</a></li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'mis_cursos' %}">Mis cursos</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'perfil' %}">Mi perfil</a></li>
+                    {% endif %}
+                    {% if user.is_authenticated and user.puede_gestionar_cursos %}
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'gestionar_cursos' %}">Gestionar cursos</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'recursos' %}">Recursos</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning fw-bold" href="{% url 'talleres' %}">Talleres</a></li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><form method="post" action="{% url 'salir' %}" class="m-0">{% csrf_token %}<button class="btn btn-yellow px-4 py-2">Cerrar sesión</button></form></li>
+                    {% else %}
+                        <li class="nav-item ms-3"><a class="btn btn-yellow px-4 py-2" href="{% url 'login' %}">Iniciar sesión</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container py-4">
+        <nav aria-label="breadcrumb" class="mb-2">
+            <ol class="breadcrumb mb-1">
+                <li class="breadcrumb-item"><a href="{% url 'inicio' %}" class="text-decoration-none text-muted">Inicio</a></li>
+                <li class="breadcrumb-item active text-dark" aria-current="page">Talleres</li>
+            </ol>
+        </nav>
+
+        <h1 class="text-primary-custom display-6 mb-1">Talleres en vivo y prácticos</h1>
+        <p class="text-muted mb-4">Inscríbete a sesiones diseñadas para potenciar tu empleabilidad y destacar en entrevistas.</p>
+
+        <div class="row g-4 mb-5">
+            <!-- Taller 1 -->
+            <div class="col-md-4">
+                <div class="card card-taller h-100">
+                    <div class="card-img-top-placeholder">
+                        <span class="badge-fecha">12 Dic 2026 · 6:00 p. m.</span>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="mb-2"><span class="badge-tipo">Empleabilidad</span></div>
+                        <h5 class="fw-bold text-dark mb-2">CV de alto impacto y LinkedIn</h5>
+                        <p class="text-muted small mb-4">Aprende a estructurar tu experiencia, logros medibles y palabras clave para superar filtros de selección.</p>
+                        <div class="text-muted small mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                            <span>Modalidad: Online</span>
+                            <a href="#" class="btn btn-yellow btn-sm px-3">Inscribirme</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taller 2 -->
+            <div class="col-md-4">
+                <div class="card card-taller h-100">
+                    <div class="card-img-top-placeholder">
+                        <span class="badge-fecha">16 Dic 2026 · 5:30 p. m.</span>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="mb-2"><span class="badge-tipo">Entrevistas</span></div>
+                        <h5 class="fw-bold text-dark mb-2">Simulacro de entrevistas laborales</h5>
+                        <p class="text-muted small mb-4">Practica respuestas claras con técnica STAR, preguntas frecuentes y cómo negociar condiciones.</p>
+                        <div class="text-muted small mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                            <span>Modalidad: Online</span>
+                            <a href="#" class="btn btn-yellow btn-sm px-3">Inscribirme</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taller 3 -->
+            <div class="col-md-4">
+                <div class="card card-taller h-100">
+                    <div class="card-img-top-placeholder">
+                        <span class="badge-fecha">19 Dic 2026 · 7:00 p. m.</span>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="mb-2"><span class="badge-tipo">Ofimática</span></div>
+                        <h5 class="fw-bold text-dark mb-2">Excel aplicado a oficina y gestión</h5>
+                        <p class="text-muted small mb-4">Domina tablas dinámicas, funciones esenciales y organización de datos para puestos administrativos.</p>
+                        <div class="text-muted small mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                            <span>Modalidad: Online</span>
+                            <a href="#" class="btn btn-yellow btn-sm px-3">Inscribirme</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
