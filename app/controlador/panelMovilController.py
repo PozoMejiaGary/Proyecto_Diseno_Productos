@@ -5,7 +5,8 @@ from django.shortcuts import redirect, render
 
 from app.DAO.cursoDao import CursoDAO
 from app.forms import CambiarContrasenaForm, PerfilUsuarioForm
-
+from django.contrib.auth import login
+from app.DAO.usuarioDao import UsuarioDAO
 
 @login_required
 def panel_movil(request):
@@ -52,5 +53,24 @@ def perfil_movil(request):
         "formulario_contrasena": formulario_contrasena,
         "total_cursos": len(cursos),
         "total_completados": sum(1 for c in cursos if c.completado),
-        "total_lecciones": sum(c.lecciones_completadas for c in cursos),
+        "total_lecciones": sum(c.lecciones_completadas for c in cursos),    
     })
+def login_movil(request):
+    if request.user.is_authenticated:
+        return redirect("panel_movil")
+
+    if request.method == "POST":
+        email = request.POST.get("email", "").strip().lower()
+        password = request.POST.get("password", "")
+
+        usuario = UsuarioDAO.buscar_por_email(email)
+        if usuario is None or not usuario.check_password(password):
+            contexto = {"errores": ["Correo o contraseña incorrectos."]}
+            return render(request, "movil/loginMovil.html", contexto, status=401)
+
+        login(request, usuario)
+        if not request.POST.get("remember"):
+            request.session.set_expiry(0)
+        return redirect("panel_movil")
+
+    return render(request, "movil/loginMovil.html")
